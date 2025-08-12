@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --primary-color: #ffffff;
+    --secondary-color: #bbbbbb;
+    --background-color: #1a1a2e;
+    --card-background: rgba(255, 255, 255, 0.1);
+    --border-color: rgba(255, 255, 255, 0.2);
+    --button-color: #e94560;
+    --button-hover-color: #f87a8f;
+    --loader-color: #ffffff;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    color: var(--primary-color);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.background-gradient {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(-45deg, #16222A, #3A6073, #1a1a2e, #e94560);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    z-index: -1;
+}
+
+@keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+header { text-align: center; margin-bottom: 3rem; }
+header h1 { font-size: 3rem; margin-bottom: 0.5rem; }
+
+.credit-line {
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+    margin-top: 0.5rem;
+}
+
+.glass-card {
+    background: var(--card-background);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid var(--border-color);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+#mood-form { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+#mood-form input, #mood-form select { flex-grow: 1; padding: 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: rgba(255, 255, 255, 0.2); color: var(--primary-color); font-size: 1rem; min-width: 150px; }
+#mood-form input::placeholder { color: var(--secondary-color); }
+#mood-form select option { background: var(--background-color); color: var(--primary-color); }
+#mood-form button { padding: 1rem 2rem; border: none; border-radius: 10px; background-color: var(--button-color); color: var(--primary-color); font-size: 1rem; cursor: pointer; transition: background-color 0.3s ease; min-width: 200px; text-align: center; }
+#mood-form button:hover { background-color: var(--button-hover-color); }
+#mood-form button:disabled { background-color: var(--secondary-color); cursor: not-allowed; }
+
+.loader { width: 20px; height: 20px; border: 3px solid var(--loader-color); border-bottom-color: transparent; border-radius: 50%; display: inline-block; box-sizing: border-box; animation: rotation 1s linear infinite; }
+@keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.anime-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem; }
+.anime-card { background: rgba(0, 0, 0, 0.2); border-radius: 10px; overflow: hidden; text-align: center; transition: transform 0.3s ease; }
+.anime-card:hover { transform: translateY(-5px); }
+.anime-card a { color: var(--primary-color); text-decoration: none; }
+.anime-card img { width: 100%; height: 300px; object-fit: cover; }
+.anime-card h3 { padding: 1rem; margin: 0; font-size: 1rem; }
+footer { text-align: center; margin-top: 3rem; color: var(--secondary-color); }
+
+/* --- TABLE STYLING (NO LINES) --- */
+.table-container { overflow-x: auto; }
+.recommendations-table { width: 100%; border-collapse: separate; border-spacing: 0 1rem; /* This adds space between rows */ margin-top: 1rem; color: var(--primary-color); }
+.recommendations-table th, .recommendations-table td { padding: 1rem; text-align: left; vertical-align: middle; }
+.recommendations-table th { font-size: 1.1rem; font-weight: 700; color: var(--secondary-color); padding-bottom: 0; }
+.anime-cell { display: flex; align-items: center; gap: 15px; min-width: 300px; }
+.anime-cell img { width: 60px; height: 90px; object-fit: cover; border-radius: 5px; flex-shrink: 0; }
+.anime-cell span { font-weight: 700; }
+.synopsis-cell { font-size: 0.9rem; color: var(--secondary-color); line-height: 1.6; max-width: 500px; }
+.links-cell { display: flex; flex-direction: column; justify-content: center; gap: 10px; min-width: 150px; }
+.watch-button { display: inline-block; padding: 0.75rem 1rem; border-radius: 8px; text-align: center; text-decoration: none; font-weight: 700; color: #fff; transition: transform 0.2s ease, opacity 0.2s ease; }
+.watch-button:hover { transform: scale(1.05); opacity: 0.9; }
+.hianime-button { background-color: #e94560; }
+.crunchyroll-button { background-color: #f47521; }
+
+
+/******************************************/
+/*         RESPONSIVE DESIGN              */
+/******************************************/
+
+/* --- For Tablets and Smaller Laptops (<= 1024px) --- */
+@media (max-width: 1024px) {
+    .container {
+        padding: 1.5rem;
+    }
+    header h1 {
+        font-size: 2.5rem;
+    }
+    .synopsis-cell {
+        max-width: 350px; /* Allow synopsis to wrap sooner */
+    }
+}
+
+
+/* --- For Tablets (<= 768px) --- */
+@media (max-width: 768px) {
+    .glass-card {
+        padding: 1.5rem;
+    }
+    
+    /* Make the input form stack vertically */
+    #mood-form {
+        flex-direction: column;
+        align-items: stretch; /* Make all items full width */
+    }
+
+    /* Transform the Recommendations Table into a Card-based Layout */
+    .recommendations-table thead {
+        display: none; /* Hide the original table headers */
+    }
+
+    .recommendations-table, .recommendations-table tbody, .recommendations-table tr, .recommendations-table td {
+        display: block; /* Make table elements behave like divs */
+        width: 100%;
+    }
+
+    .recommendations-table tr {
+        margin-bottom: 1.5rem; /* Space between the new "cards" */
+        background: rgba(0,0,0,0.1); /* Give each card a slight background */
+        border-radius: 10px;
+        padding: 1rem;
+    }
+
+    .recommendations-table td {
+        padding: 0.5rem 0;
+        vertical-align: top; /* Revert for card layout */
+    }
+
+    /* Add back headers as labels for each cell */
+    .recommendations-table td::before {
+        content: attr(data-label); /* We will add data-label attributes in JS */
+        font-weight: bold;
+        display: block;
+        margin-bottom: 0.5rem;
+        color: var(--primary-color);
+    }
+    
+    .anime-cell {
+        min-width: unset; /* Remove min-width for vertical layout */
+    }
+
+    .synopsis-cell {
+        max-width: unset; /* Remove max-width for vertical layout */
+    }
+
+    .links-cell {
+        flex-direction: row; /* Place buttons side-by-side */
+        justify-content: flex-start; /* Align to the left */
+        gap: 1rem;
+    }
+}
+
+
+/* --- For Mobile Phones (<= 480px) --- */
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+    header p {
+        font-size: 0.9rem;
+    }
+    .glass-card {
+        padding: 1rem;
+    }
+
+    /* Make the anime cell stack its image and title */
+    .anime-cell {
+        flex-direction: column;
+        align-items: flex-start; /* Align to the left */
+        gap: 10px;
+        text-align: left;
+    }
+    
+    .anime-cell img {
+        width: 100px;
+        height: 150px;
+    }
+
+    /* Make buttons stack vertically again on very small screens */
+    .links-cell {
+        flex-direction: column;
+        align-items: stretch; /* Make buttons full width */
+    }
+}

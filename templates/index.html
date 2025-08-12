@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AniMood - Your Anime Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <div class="container">
+        <header>
+            <h1>AniMood</h1>
+            <p>Get anime suggestions based on your mood</p>
+            <!-- THIS IS THE NEW LINE -->
+            <p class="credit-line">Made with 💝, by Rupam</p>
+        </header>
+        <main>
+            <section id="recommender" class="glass-card">
+                <h2>How are you feeling today?</h2>
+                <form id="mood-form">
+                    <input type="text" id="mood-input" placeholder="e.g., Happy, Adventurous, Sad" required>
+                    <select id="genre-select" required>
+                        <option value="" disabled selected>Select a Genre</option>
+                        <option value="Action">Action</option><option value="Adventure">Adventure</option><option value="Comedy">Comedy</option><option value="Drama">Drama</option><option value="Fantasy">Fantasy</option><option value="Horror">Horror</option><option value="Romance">Romance</option><option value="Sci-Fi">Sci-Fi</option>
+                    </select>
+                    <button type="submit" id="submit-button">Get Suggestions</button>
+                </form>
+            </section>
+            <section id="results" class="glass-card">
+                <h2>Your Recommendations</h2>
+                <div id="recommendations-container" class="table-container">
+                    <p>Your anime suggestions will appear here.</p>
+                </div>
+            </section>
+            <section id="top-anime" class="glass-card">
+                <h2>Top 10 Anime of the Month</h2>
+                <div id="top-monthly-container" class="anime-grid"></div>
+            </section>
+            <section id="recent-anime" class="glass-card">
+                <h2>Most Popular This Season</h2>
+                <div id="most-recent-container" class="anime-grid"></div>
+            </section>
+        </main>
+        <footer>
+            <p>Powered by Gemini, Jikan, HiAnime, and Crunchyroll</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
